@@ -8,6 +8,12 @@ on:
     branches:
       - main
 
+# Azure SWA cancels an in-flight deployment when a newer upload arrives,
+# so let a newer run supersede older ones instead of racing them.
+concurrency:
+  group: azure-deploy
+  cancel-in-progress: true
+
 jobs:
   build_and_deploy_job:
     runs-on: ubuntu-latest
